@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <h1>Hola soy el frontend</h1>
+
+    <div id="app">
+        <h2>Categoria</h2>
+
+        <h3>Crear Categoría</h3>
+        <form @submit.prevent="crearCategoria">
+            <div>
+                <label for="nombre">Nombre:</label>
+                <input type="text" v-model="nuevaCategoria.nombre" id="nombre" name="nombre" required>
+            </div>
+            <div>
+                <label for="descripcion">Descripcion</label>
+                <input type="text" v-model ="nuevaCategoria.descripcion" id="descripcion" name="descripcion" required>
+            </div>
+            <div>
+                <button type="submit">Agregar Categoría</button>
+            </div>
+        </form>
+        <ul>
+            <li v-for="categorias in categoria" :key="categoria.id">
+                {{ categorias.nombre }} - {{ categorias.descripcion }} - {{ categorias.condicion }}
+            </li>
+            
+           
+        </ul>
+    </div>
+
+
+    <script>
+        const {createApp, ref, onMounted}= Vue;
+        const urlApi = 'http://localhost:8080';
+        const app = createApp({
+            setup(){
+                //creamos una referencia a un array vacio
+                const categoria = ref([])
+
+                //Creamos una variable de la ctaegoria
+
+                const nuevaCategoria = ref({
+                    nombre:'',
+                    descripcion:'',
+                    condicio:1
+                });
+
+                //Creamon un método para mostrar las categorías
+                const getCategoria = async()=>{
+                    try {
+                        const res = await axios.get(urlApi);
+                        categoria.value = res.data;
+                        console.log(res.data);
+                    } catch (error) {
+                        console.log(error);
+                    }
+                };
+
+                //Creamos una función para crear una nueva categoria
+                const crearCategoria = async()=>{
+                    try{
+
+                        const respuesta = await axios.post(urlApi, nuevaCategoria.value);
+                        categoria.value.push(respuesta.data);
+                        nuevaCategoria.value={nombre:'', descripcion:'', condicion:1};
+                        getCategoria();
+                        console.log('La categoria fue creada con exito');
+                    }catch(error){
+                        console.log(error);
+                    }
+                }
+
+                onMounted(()=>{
+                    getCategoria();
+                })
+
+                return{
+                    categoria, crearCategoria, nuevaCategoria
+                }
+            }
+        });
+
+        app.mount('#app');
+
+    </script>
+
+
+    
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+    "name": "admin-itq/backend",
+    "description": "ejemplo",
+    "autoload": {
+        "psr-4": {
+            "AdminItq\\Backend\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Elvis Pachacama"
+        }
+    ],
+    "require": {
+        "bramus/router": "~1.6"
+    }
+}

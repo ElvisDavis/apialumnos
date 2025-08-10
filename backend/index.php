@@ -19,6 +19,13 @@ $router->options('.*' , function(){
     exit();
 });
 
+//Creamos una función para las cabeceras
+function jsonResponse($data){
+    header('Access-Control-Allow-Origin: *');
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(R::exportAll($categoria));
+}
+
 // This route handling function will only be executed when visiting http(s)://www.example.org/about
 $router->get('/', function() {
     //echo 'Hola soy tu API, soy el router';
@@ -31,8 +38,32 @@ $router->get('/', function() {
     echo json_encode(R::exportAll($categoria));
 });
 
+//creamos una función para recibir los datos desde el form
+//agregamos loas categorias
+$router->post('/', function(){
+    $data = json_decode(file_get_contents('php://input'),true);
+    //Mandamos los datos a la base de datos
+    $categoria=R::dispense('categoria');
+    $categoria->nombre=$data['nombre'];
+    $categoria->descripcion=$data['descripcion'];
+    $categoria->condicion=$data['condicion'];
+    $id=R::store($categoria);
+    //creamos las cabeceras
+    header('Access-Control-Allow-Origin: *');
+    header('Content-Type: application/json; charset=utf-8');
+    print_r($data);
+});
 
-  
+//método para borrar un registro
+$router->delete('/{id}', function($id){
+    $categoria = R::trash('categoria', $id);
+     //creamos las cabeceras
+    header('Access-Control-Allow-Origin: *');
+    header('Content-Type: application/json; charset=utf-8');
+
+    print_r($categoria);
+
+});
 
 // Define routes
 // ...

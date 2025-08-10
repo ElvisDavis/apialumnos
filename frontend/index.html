@@ -30,6 +30,8 @@
         <ul>
             <li v-for="categorias in categoria" :key="categoria.id">
                 {{ categorias.nombre }} - {{ categorias.descripcion }} - {{ categorias.condicion }}
+
+                <button @click="desactivarCategoria(categorias.id)">Desactivar</button>
             </li>
             
            
@@ -39,7 +41,7 @@
 
     <script>
         const {createApp, ref, onMounted}= Vue;
-        const urlApi = 'http://localhost:8080';
+        const urlApi = 'http://localhost:8080/';
         const app = createApp({
             setup(){
                 //creamos una referencia a un array vacio
@@ -53,7 +55,7 @@
                     condicio:1
                 });
 
-                //Creamon un método para mostrar las categorías
+                //Creamos un método para mostrar las categorías
                 const getCategoria = async()=>{
                     try {
                         const res = await axios.get(urlApi);
@@ -78,12 +80,18 @@
                     }
                 }
 
+                //Creamos una función para descativar la categoria
+                const desactivarCategoria= async(id)=>{
+                    await axios.delete(`${urlApi}${id}`);
+                    getCategoria();
+                }
+
                 onMounted(()=>{
                     getCategoria();
                 })
 
                 return{
-                    categoria, crearCategoria, nuevaCategoria
+                    categoria, crearCategoria, nuevaCategoria, desactivarCategoria
                 }
             }
         });

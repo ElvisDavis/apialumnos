@@ -19,7 +19,7 @@ $router->options('.*' , function(){
     exit();
 });
 
-//Creamos una función para las cabeceras
+//Creamos una función para las cabeceras en 
 function jsonResponse($data){
     header('Access-Control-Allow-Origin: *');
     header('Content-Type: application/json; charset=utf-8');
